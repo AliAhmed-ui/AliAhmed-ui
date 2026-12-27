@@ -1,14 +1,12 @@
-<img src="field-note.svg" width="136" align="right" alt="Original ink illustration of an oscilloscope on mustard-yellow paper">
-
 # AliAhmed-ui
+
+<img src="field-note.svg" width="112" align="right" alt="Original ink illustration of an oscilloscope on mustard-yellow paper">
 
 Electrical engineering · Embedded systems
 
 I work with microcontrollers, FPGAs and the software that runs on them. I'm particularly interested in automotive electronics, firmware and the hardware behind everyday systems.
 
 <br clear="both">
-
----
 
 ## The projects.
 
@@ -32,11 +30,8 @@ An autonomous sumo robot built around the STM32F401RE, with infrared sensing and
 
 <br clear="both">
 
----
-
 ## Beyond the coursework.
 
 Currently exploring automotive electronics, ECU simulation and embedded firmware.
 
 I also build software for Linux: [Chrysa](https://github.com/AliAhmed-ui/Chrysa) and [WaveStack](https://github.com/AliAhmed-ui/WaveStack).
-
