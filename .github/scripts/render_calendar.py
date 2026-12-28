@@ -23,7 +23,7 @@ INK = ("#262728", "#78571e", "#aa791f", "#d99b1c", "#ffca3a")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def render(calendar):
+def render(calendar, *, animated=True):
     days = [day for week in calendar["weeks"] for day in week["contributionDays"]]
     if not 365 <= len(days) <= 371:
         raise ValueError("Expected a full year of contributions")
@@ -57,6 +57,13 @@ def render(calendar):
         'repeatCount="indefinite" values="-32 0;1024 0;1024 0" '
         'keyTimes="0;0.84;1" begin="-1.8s"/>'
     )
+    layers = f'''<g class="motion" clip-path="url(#days)"><g>{motion}<use xlink:href="#beam"/></g></g>
+<g class="motion" clip-path="url(#lit)"><g>{motion}
+<path fill="#ffe4a1" opacity=".18" d="M-134 76H22l-54 112h-156Z"/>
+<path fill="#fff1bb" opacity=".41" d="M-42 76H21l-54 112h-63Z"/>
+<path fill="#fff3d5" opacity=".63" d="M2 76H21l-54 112h-19Z"/>
+</g></g>
+''' if animated else ''
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
     width="844" height="206" viewBox="0 0 844 206" role="img" aria-labelledby="tit des">
 <title id="tit">{total} {count} in the last year</title>
@@ -89,13 +96,7 @@ def render(calendar):
 </g>
 </g>
 {squares}
-<g class="motion" clip-path="url(#days)"><g>{motion}<use xlink:href="#beam"/></g></g>
-<g class="motion" clip-path="url(#lit)"><g>{motion}
-<path fill="#ffe4a1" opacity=".18" d="M-134 76H22l-54 112h-156Z"/>
-<path fill="#fff1bb" opacity=".41" d="M-42 76H21l-54 112h-63Z"/>
-<path fill="#fff3d5" opacity=".63" d="M2 76H21l-54 112h-19Z"/>
-</g></g>
-</svg>
+{layers}</svg>
 '''
 
 
@@ -106,5 +107,8 @@ if __name__ == "__main__":
     data = json.loads(response)
     if data.get("errors"):
         raise RuntimeError("GitHub returned an incomplete response")
-    svg = render(data["data"]["user"]["contributionsCollection"]["contributionCalendar"])
-    OUTPUT.write_text(svg, encoding="utf-8")
+    calendar = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    OUTPUT.write_text(render(calendar), encoding="utf-8")
+    OUTPUT.with_name("noir-calendar-still.svg").write_text(
+        render(calendar, animated=False), encoding="utf-8"
+    )

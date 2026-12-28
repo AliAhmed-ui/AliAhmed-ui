@@ -32,6 +32,17 @@ class CalendarTest(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", svg)
         self.assertEqual(svg, render(calendar))
 
+    def test_reduced_motion_preserves_all_the_data(self):
+        calendar = sample()
+        moving = ET.fromstring(render(calendar))
+        still = ET.fromstring(render(calendar, animated=False))
+        self.assertFalse(still.findall(".//{*}animateTransform"))
+        self.assertFalse(still.findall(".//*[@class='motion']"))
+        self.assertEqual(list(still.itertext())[:2], list(moving.itertext())[:2])
+        for i in range(5):
+            cell = f".//*[@id='cells{i}']"
+            self.assertEqual(still.find(cell).get("d"), moving.find(cell).get("d"))
+
     def test_leap_year_and_partial_weeks(self):
         calendar = sample(date(2023, 12, 30), 367)
         root = ET.fromstring(render(calendar))

@@ -19,4 +19,9 @@
 
 <p align="center"><a href="https://github.com/AliAhmed-ui/Chrysa">Chrysa</a> &nbsp; &nbsp; <a href="https://github.com/AliAhmed-ui/WaveStack">WaveStack</a> &nbsp; &nbsp; <a href="https://github.com/AliAhmed-ui/Mosque-Clock">Mosque&nbsp;Clock</a> &nbsp; &nbsp; <a href="https://github.com/AliAhmed-ui/Secure-Chat-Application">Secure&nbsp;Chat&nbsp;Application</a></p>
 
-<p align="center"><img src="assets/editorial/noir-calendar.svg" width="844" alt="My GitHub contributions over the past year. Brighter gold squares indicate more activity."></p>
+<p align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/editorial/noir-calendar-still.svg">
+  <img src="assets/editorial/noir-calendar.svg" width="844" alt="My GitHub contributions over the past year. Brighter gold squares indicate more activity.">
+</picture>
+</p>

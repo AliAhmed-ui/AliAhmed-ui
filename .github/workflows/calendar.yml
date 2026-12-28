@@ -26,7 +26,7 @@ jobs:
         run: python3 .github/scripts/render_calendar.py
       - name: Publish changed artwork
         run: |
-          git add -- assets/editorial/noir-calendar.svg
+          git add -- assets/editorial/noir-calendar.svg assets/editorial/noir-calendar-still.svg
           if git diff --cached --quiet; then
             echo "Calendar is up to date."
             exit 0
