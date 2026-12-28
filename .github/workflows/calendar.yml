@@ -1,0 +1,37 @@
+name: Refresh contribution calendar
+
+on:
+  schedule:
+    - cron: '17 1 * * *' # 06:17 in Pakistan
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-calendar
+
+jobs:
+  refresh:
+    if: github.repository == 'AliAhmed-ui/AliAhmed-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Check calendar rendering
+        run: python3 -B -m unittest discover -s .github/scripts -v
+      - name: Read GitHub contribution levels and render the SVG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/render_calendar.py
+      - name: Publish changed artwork
+        run: |
+          git add -- assets/editorial/noir-calendar.svg
+          if git diff --cached --quiet; then
+            echo "Calendar is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh contribution calendar"
+          git push origin HEAD:main
